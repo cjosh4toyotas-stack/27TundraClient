@@ -394,7 +394,7 @@ header{background:linear-gradient(180deg,rgba(11,11,13,.38) 0%,rgba(11,11,13,.06
 .frow .psbtn{min-height:40px}
 .frow.slide b{min-width:150px;font-size:15px}
 .frow input[type=range]{flex:1 1 200px;max-width:420px;height:40px;accent-color:var(--red)}
-.cfgs{min-width:820px !important}.cfgs th{text-align:left}.cfgs td{vertical-align:middle}.cfgs td,.cfgs .num b{font-variant-numeric:tabular-nums}
+.cfgs{min-width:0 !important}.cfgs th{text-align:left}.cfgs td{vertical-align:middle}.cfgs td,.cfgs .num b{font-variant-numeric:tabular-nums}
 .cfgs .num b{font-size:15px}.bar{display:block;height:4px;background:var(--line);border-radius:2px;margin-top:4px;max-width:150px}.bar i{display:block;height:100%;background:var(--pc);border-radius:2px}
 .cfgs td.feat{font-weight:600}.cfgs td.feat small{font-weight:400}
 .cab-photo{margin:-20px -20px 16px;line-height:0}.cab-photo img{width:100%;height:clamp(200px,26vw,320px);object-fit:cover;object-position:center 58%}
@@ -413,6 +413,33 @@ header{background:linear-gradient(180deg,rgba(11,11,13,.38) 0%,rgba(11,11,13,.06
 .beds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.bedshot{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d0d10}.bedshot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.bedshot figcaption{padding:12px 14px 14px;font-size:14px;line-height:1.45;color:var(--muted)}.bedshot b{display:block;color:#fff;font-size:17px;font-weight:600;margin-bottom:2px}@media(max-width:600px){.beds{grid-template-columns:1fr}}
 
 .layers{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#141419}.layers img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.layers figcaption{padding:14px 18px 16px;font-size:15px;line-height:1.45;color:var(--muted)}.layers b{display:block;color:#fff;font-size:17px;font-weight:600;margin-bottom:2px}
+
+/* tables fill the screen width */
+.tbl-scroll .cmp{width:100%}
+.cmp.stk{table-layout:fixed;width:100% !important;min-width:0 !important}
+.cmp.stk th,.cmp.stk td{min-width:0 !important;max-width:none !important;overflow-wrap:normal;word-break:normal;hyphens:none}
+.cmp.stk th.trimbox{padding:30px 3px 8px;font-size:12px;line-height:1.2}
+.cmp.stk th.trimbox .nm{font-size:12px}
+.cmp.stk th.trimbox .ps,.cmp.stk th.trimbox .ps2{font-size:9.5px;display:block}
+.cmp.stk th.trimbox .ps2>span{display:block}
+.cmp.stk .x{width:20px;height:20px;line-height:17px;font-size:13px;top:4px;right:50%;margin-right:-10px}
+.cmp.stk tr.flab td.feat{position:static;text-align:left;font-size:13px;font-weight:600;color:#fff;padding:10px 8px 3px;border-bottom:0;background:var(--panel)}
+.cmp.stk tr.flab td.feat small{display:inline;margin-left:6px}
+.cmp.stk tr.flab.grp td.feat{color:var(--red);font-size:12px;padding-top:14px}
+.cmp.stk tbody tr:not(.flab) td{text-align:center;font-size:12px;padding:3px 2px 10px;vertical-align:top}
+.cmp.stk tbody tr:nth-child(even) td,.cmp.stk tbody tr:nth-child(even) td.feat{background:var(--panel)}
+.cmp.stk tbody tr.flab td{border-top:1px solid var(--line)}
+.cmp.stk td.same{text-align:left !important}.cmp.stk td.same .sv{position:static;max-width:none}
+.cmp.stk.cfgs td.num b{font-size:12px}.cmp.stk.cfgs .bar{margin:4px auto 0}
+.cmp.stk.cfgs thead th{font-size:11px;padding:8px 2px;text-align:center}
+.cmp.stk th.trimbox .nm{font-size:11px;letter-spacing:-.2px}
+.cmp.stk tbody tr:not(.flab) td{font-size:11px;letter-spacing:-.2px;padding-left:1px;padding-right:1px}
+.cmp.stk .dv{display:block;margin-bottom:4px}.cmp.stk .dv i{display:block;width:max-content;margin:0 auto 2px;font-size:8.5px;padding:0 4px;letter-spacing:0}
+.cmp.stk.cfgs tbody tr:not(.flab) td,.cmp.stk.cfgs td.num b{font-size:11px}
+@media(max-width:380px){.cmp.stk th.trimbox .nm,.cmp.stk tbody tr:not(.flab) td,.cmp.stk.cfgs td.num b{font-size:10px}}
+.cmp.stk td.txt{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:420px){.cmp.stk th.trimbox .nm{font-size:10px;letter-spacing:-.3px}}
+@media(min-width:700px){.cmp.stk th.trimbox .nm{font-size:14px;letter-spacing:0}.cmp.stk th.trimbox .ps,.cmp.stk th.trimbox .ps2{font-size:11px}.cmp.stk tbody tr:not(.flab) td,.cmp.stk.cfgs td.num b{font-size:14px;letter-spacing:0}.cmp.stk tr.flab td.feat{font-size:15px}.cmp.stk.cfgs thead th{font-size:13px}}
 </style>
 </head>
 <body>
@@ -851,18 +878,37 @@ function makeCompare(root,tableSel,body,first){
       return `<button type="button" class="cbtn k-${colKind(c,st.ps)} ${on?'on':''}" data-id="${c.id}" aria-pressed="${on}" ${ok?'':'disabled title="Not offered with this powertrain"'}>${c.name}</button>`;}).join('');
     const av=COLS.filter(c=>offered(c,st.ps)),cols=av.filter(c=>st.on.has(c.id));
     cnt.textContent=`Comparing ${cols.length} of ${av.length} trims`;rst.hidden=cols.length===av.length;
-    t.style.minWidth=cols.length?`${220+cols.length*(innerWidth>600?128:135)}px`:'0';
     t.innerHTML=`<thead><tr><th class="fh">${first}</th>`+cols.map(c=>{const kd=colKind(c,st.ps);
       return `<th class="trimbox k-${kd}" scope="col"><span class="nm">${c.name}</span>${kd==="dual"?'<span class="ps ps2"><span>i-FORCE</span><span>MAX</span></span>':`<span class="ps">${colSub(c,st.ps)}</span>`}<button type="button" class="x" data-id="${c.id}" aria-label="Remove ${c.name} from the comparison">×</button></th>`;}).join('')+'</tr></thead><tbody>'+
       (cols.length?body(cols,st.ps):'<tr><td class="feat empty">Every trim is hidden. Tap a trim above to add it back.</td></tr>')+'</tbody>';
+    fitTable(t,220,112);
   }
   root.querySelector('.ptsel').addEventListener('click',e=>{const b=e.target.closest('.psbtn');if(!b)return;st.ps=b.dataset.ps;
     root.querySelectorAll('.ptsel .psbtn').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});refresh();});
   pick.addEventListener('click',e=>{const b=e.target.closest('.cbtn');if(!b||b.disabled)return;const id=b.dataset.id;st.on.has(id)?st.on.delete(id):st.on.add(id);refresh();});
   t.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;st.on.delete(b.dataset.id);refresh();});
   rst.addEventListener('click',()=>{COLS.forEach(c=>st.on.add(c.id));refresh();});
-  refresh();
+  refresh();FIT.push(refresh);
 }
+
+// ---------- FIT TABLES TO SCREEN WIDTH ----------
+// When a table can't fit side by side, each feature name moves onto its own full-width line
+// above that row's values, so every column shares the full screen width. No sideways scrolling.
+const FIT=[];
+function fitTable(t,featW,colW){
+  const hr=t.querySelector('thead tr');if(!hr)return;
+  const n=hr.children.length-1,W=(t.parentElement.clientWidth||innerWidth);
+  t.classList.remove('stk');
+  if(n<1||W>=featW+n*colW)return;
+  t.classList.add('stk');hr.firstElementChild.remove();
+  t.querySelectorAll('tbody tr').forEach(tr=>{
+    const f=tr.querySelector('td.feat');if(!f||tr.children.length<2)return;
+    const lab=document.createElement('tr');lab.className='flab'+(tr.classList.contains('grp')?' grp':'');
+    f.colSpan=n;lab.appendChild(f);tr.before(lab);
+    if(tr.classList.contains('grp'))tr.remove();
+  });
+}
+let fitW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==fitW){fitW=innerWidth;FIT.forEach(f=>f());}});
 
 // ---------- CAB, BED & TOWING FINDER ----------
 function makeFinder(){
@@ -875,13 +921,14 @@ function makeFinder(){
     $('#freset').hidden=L.length===CONFIGS.length;
     $('#ftable').innerHTML='<thead><tr><th class="fh">Trim</th><th>Max. towing</th><th>Cab</th><th>Bed</th><th>Drive</th><th>Max. payload</th><th>GVWR</th><th>Length</th></tr></thead><tbody>'+
      (L.length?L.map(c=>`<tr class="pt-${c[2]}"><td class="feat"><span class="dot" style="background:var(--pc)"></span>${c[1]}<small>${PT[c[2]].name.replace(" (SR)","")} · model ${c[0]}</small></td><td class="num"><b>${fmt(c[6])} lb.</b><span class="bar"><i style="width:${c[6]/120}%"></i></span></td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td><td>${fmt(c[7])} lb.</td><td>${fmt(c[8])} lb.</td><td>${c[10]} in.</td></tr>`).join(''):'<tr><td class="feat empty" colspan="8">No 2027 Tundra is built that way. Change a filter to see the closest match.</td></tr>')+'</tbody>';
+    fitTable($('#ftable'),200,100);
   };
   root.addEventListener('click',e=>{const b=e.target.closest('.psbtn[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;
     root.querySelectorAll(`.psbtn[data-k="${b.dataset.k}"]`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});draw();});
   slider.addEventListener('input',()=>{st.tow=+slider.value;draw();});
   $('#freset').addEventListener('click',()=>{Object.assign(st,{cab:"all",bed:"all",drive:"all",pt:"all",tow:0});slider.value=5000;
     root.querySelectorAll('.psbtn[data-k]').forEach(x=>{const on=x.dataset.v==="all";x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});draw();});
-  draw();
+  draw();FIT.push(draw);
 }
 
 // ---------- COLORS ----------
