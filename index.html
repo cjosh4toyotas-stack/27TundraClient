@@ -955,19 +955,21 @@ function fillCars(){document.querySelectorAll('img.car[data-car]').forEach(i=>{i
 
 // ---------- INVENTORY ----------
 // [cat, model, ext, int, vin, stock, codes, msrp, status].
-const INV_DATE="December 15, 2026";
+const INV_DATE="December 26, 2026";
 const INV=[
+["G","8342A","0040","FA21","5TFKB5DA1VX473603","S273190","FE SW 2T 87 LB",48988,"sold"],
 ["G","8361A","01G3","FA21","5TFLA5DB5VX471210","S273135","FE ME SX 2T LB WL",56073,"sold"],
-["G","8372A","01G3","LD21","5TFJA5DB0VX473373","S272815","FE LX SR 2T",63279,"open"],
-["F","8348A","0040","FA21","5TFKB5DB1VX473755","S272813","FE SW 2T 8Q",50715,"sold"],
+["G","8372A","01G3","LD21","5TFJA5DB0VX473373","S272815","FE LX SR 2T",63279,"sold"],
+["G","8372A","01J9","LD21","5TFJA5DB5VX474759","S272807","FE LX SR 2T",63279,"open"],
+["G","8372A","0218","LD21","5TFWA5DB2VX474269","S272816","FE BK SR 2T",62949,"open"],
 ["F","8372A","0089","LD21","5TFWA5DB8VX477273","S272948","FE BK PC SR 2T",63424,"open"],
-["F","8372A","01J9","LD21","5TFJA5DB5VX474759","S272807","FE LX SR 2T",63279,"open"],
-["F","8372A","0218","LD21","5TFWA5DB2VX474269","S272816","FE BK SR 2T",62949,"open"],
-["FI","8375A","0218","LA21","5TFNA5DB7VX470942","S272690","FE NF RB 2T LB WL",73928,"open"],
+["F","8372A","01G3","LD13","5TFJA5DB0VX478590","S272936","FE LX SR 2T",63279,"open"],
+["F","8375A","0218","LA21","5TFNA5DB7VX470942","S272690","FE NF RB 2T LB WL",73928,"open"],
 ["F","8375A","06X3","LA21","5TFWA5DB0VX477557","S272939","FE OF RB SO 2T",74259,"open"],
+["A","8361A","01G3","FA21","5TFLA5DB5VX04B701","","FE ME SX 2T 8Q D5 LB R6",57536,"open"],
+["A","8361A","0218","FA21","5TFLA5DB3VX04E144","","FE ME SX 2T 8Q LB T7",56599,"open"],
+["F","8422A","01G3","LA21","5TFWC5DB5VX159248","S272942","FE OF RB SO 2T",78559,"open"],
 ["F","8422A","03U5","LA21","5TFWC5DB3VX158213","S272810","FE OF PC RB SO 2T",79034,"open"],
-["A","8372A","01G3","LD13","5TFJA5DB6VX50E002","","FE LX SR 2T",63279,"open"],
-["A","8422A","01G3","LA21","5TFWC5DBXVX50A695","","FE OF RB SO 2T",78559,"open"],
 ["A","8424A","0040","EB21","5TFPC5DB4VX02C584","","FE TR 5A 87 8Q LB PH R4",84493,"sold"]
 ];
 const INT={FA21:"SX Black Fabric",FB21:"Black Fabric",LE21:"Black Leather-trimmed",LE13:"Boulder leather trim",LD21:"Black leather trim",LD13:"Boulder Leather-trimmed",LA21:"Black leather trim",LB44:"Saddle Tan leather trim",EB21:"Black SofTex® trim",EB33:"Cockpit Red SofTex® trim",LC15:"Shale Premium Textured Leather-trimmed"};
